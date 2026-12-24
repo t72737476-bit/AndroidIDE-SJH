@@ -161,6 +161,39 @@ fun Project.configureAndroidModule(
       }
     }
 
+    if (isAppModule) {
+      // AGP's automatic debug keystore creation crashes on CI runners with a
+      // BouncyCastle version mismatch (xmss_SHAKE128_512ph). Create the
+      // standard debug keystore with keytool first and point the debug
+      // signing config at the existing file so AGP never creates it.
+      val debugKeystore = java.io.File(
+        System.getProperty("user.home"), ".android/debug.keystore"
+      )
+      if (!debugKeystore.isFile) {
+        debugKeystore.parentFile.mkdirs()
+        val keytool = java.io.File(
+          System.getProperty("java.home"), "bin/keytool"
+        ).absolutePath
+        val proc = ProcessBuilder(
+          keytool, "-genkeypair", "-v",
+          "-keystore", debugKeystore.absolutePath,
+          "-storepass", "android", "-alias", "androiddebugkey",
+          "-keypass", "android", "-keyalg", "RSA", "-keysize", "2048",
+          "-validity", "10000", "-dname", "CN=Android Debug,O=Android,C=US"
+        ).redirectErrorStream(true).start()
+        proc.inputStream.readBytes()
+        proc.waitFor()
+      }
+      if (debugKeystore.isFile) {
+        signingConfigs.getByName("debug") {
+          storeFile = debugKeystore
+          storePassword = "android"
+          keyAlias = "androiddebugkey"
+          keyPassword = "android"
+        }
+      }
+    }
+
     buildTypes.getByName("debug") { isMinifyEnabled = false }
     buildTypes.getByName("release") {
 

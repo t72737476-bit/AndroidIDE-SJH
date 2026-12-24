@@ -102,7 +102,11 @@ fun Project.configureMavenPublish() {
     }
 
     coordinates(project.group.toString(), project.name, project.publishingVersion)
-    publishToMavenCentral(host = S01)
+    // Only publish to Maven Central when credentials are configured;
+    // forks without them get HTTP 405 from Sonatype on every publish.
+    if (!project.findProperty("mavenCentralUsername")?.toString().isNullOrBlank()) {
+      publishToMavenCentral(host = S01)
+    }
     // Only sign publications when a signing key is actually configured;
     // otherwise sign* tasks fail with "No signatory available" in CI forks
     // that have no Maven Central signing secret.

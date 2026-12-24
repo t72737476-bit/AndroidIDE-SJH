@@ -161,7 +161,7 @@ fun Project.configureAndroidModule(
       }
     }
 
-    if (isAppModule) {
+    run {
       // AGP's automatic debug keystore creation crashes on CI runners with a
       // BouncyCastle version mismatch (xmss_SHAKE128_512ph). Create the
       // standard debug keystore with keytool first and point the debug
@@ -200,7 +200,7 @@ fun Project.configureAndroidModule(
       // Without release signing secrets the release APK is unsigned and
       // named *-release-unsigned.apk, which CI artifact upload cannot find.
       // Fall back to the debug signing config until real secrets are set.
-      if (debugKeystore.isFile &&
+      if (isAppModule && debugKeystore.isFile &&
         System.getenv("IDE_SIGNING_ALIAS").isNullOrEmpty()
       ) {
         buildTypes.getByName("release") {

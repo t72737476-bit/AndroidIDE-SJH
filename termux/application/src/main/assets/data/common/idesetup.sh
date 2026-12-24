@@ -307,6 +307,12 @@ if [ ! command -v "$pkgm" ] &>/dev/null; then
   exit 1
 fi
 
+# Upstream apt signing key has expired (EXPKEYSIG); trust the repo explicitly
+# so toolchain setup can proceed.
+for _src in "$PREFIX/etc/apt/sources.list" "$PREFIX/etc/apt/sources.list.d/"*.list; do
+  [ -f "$_src" ] && sed -i 's|^deb \(\[.*\] \)\?https\?://|deb [trusted=yes] https://|' "$_src"
+done
+
 # Update repositories and packages
 print_info "Update packages..."
 

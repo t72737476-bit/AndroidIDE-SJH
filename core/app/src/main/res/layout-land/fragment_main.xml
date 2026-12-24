@@ -37,8 +37,8 @@
 
     <com.google.android.material.imageview.ShapeableImageView
       android:id="@+id/main_image"
-      android:layout_width="50dp"
-      android:layout_height="50dp"
+      android:layout_width="96dp"
+      android:layout_height="96dp"
       android:layout_margin="16dp"
       android:src="@drawable/ic_launcher_main"
       app:layout_constraintBottom_toBottomOf="parent"

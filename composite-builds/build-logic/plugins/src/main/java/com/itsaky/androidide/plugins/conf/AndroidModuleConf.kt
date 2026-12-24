@@ -185,11 +185,16 @@ fun Project.configureAndroidModule(
         proc.waitFor()
       }
       if (debugKeystore.isFile) {
-        signingConfigs.getByName("debug") {
+        val debugSigning = signingConfigs.getByName("debug") {
           storeFile = debugKeystore
           storePassword = "android"
           keyAlias = "androiddebugkey"
           keyPassword = "android"
+        }
+        // Assign explicitly so the androidTest APK also uses this existing
+        // keystore instead of AGP's automatic creation (which crashes).
+        buildTypes.getByName("debug") {
+          signingConfig = debugSigning
         }
       }
       // Without release signing secrets the release APK is unsigned and

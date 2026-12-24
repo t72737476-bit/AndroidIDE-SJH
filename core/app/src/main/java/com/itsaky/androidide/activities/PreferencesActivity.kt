@@ -65,6 +65,12 @@ class PreferencesActivity : EdgeToEdgeIDEActivity() {
   }
 
   override fun onApplySystemBarInsets(insets: Insets) {
+    // EdgeToEdgeIDEActivity registers this callback before super.onCreate()
+    // binds the layout; on relaunch (e.g. theme change) the decor view is
+    // already attached, so this can fire while _binding is still null.
+    if (_binding == null) {
+      return
+    }
     val toolbar: View = binding.toolbar
     toolbar.setPadding(
       toolbar.paddingLeft + insets.left,

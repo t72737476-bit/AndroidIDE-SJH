@@ -103,7 +103,12 @@ fun Project.configureMavenPublish() {
 
     coordinates(project.group.toString(), project.name, project.publishingVersion)
     publishToMavenCentral(host = S01)
-    signAllPublications()
+    // Only sign publications when a signing key is actually configured;
+    // otherwise sign* tasks fail with "No signatory available" in CI forks
+    // that have no Maven Central signing secret.
+    if (!project.findProperty("signingInMemoryKey")?.toString().isNullOrBlank()) {
+      signAllPublications()
+    }
 
     if (plugins.hasPlugin("com.android.library")) {
       configure(AndroidMultiVariantLibrary())

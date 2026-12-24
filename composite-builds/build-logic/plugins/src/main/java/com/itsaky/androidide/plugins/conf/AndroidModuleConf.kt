@@ -192,6 +192,16 @@ fun Project.configureAndroidModule(
           keyPassword = "android"
         }
       }
+      // Without release signing secrets the release APK is unsigned and
+      // named *-release-unsigned.apk, which CI artifact upload cannot find.
+      // Fall back to the debug signing config until real secrets are set.
+      if (debugKeystore.isFile &&
+        System.getenv("IDE_SIGNING_ALIAS").isNullOrEmpty()
+      ) {
+        buildTypes.getByName("release") {
+          signingConfig = signingConfigs.getByName("debug")
+        }
+      }
     }
 
     buildTypes.getByName("debug") { isMinifyEnabled = false }

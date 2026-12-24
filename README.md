@@ -1,3 +1,12 @@
+# AndroidIDE-SJH
+
+Fork of [AndroidIDE](https://github.com/AndroidIDEOfficial/AndroidIDE) by Akash Yadav,
+maintained as AndroidIDE-SJH. Licensed under GPL-3.0, same as upstream.
+The applicationId intentionally stays `com.itsaky.androidide` so the terminal
+bootstrap and toolchain keep working.
+
+---
+
 <p align="center">
   <img src="./images/icon.png" alt="AndroidIDE" width="80" height="80"/>
 </p>

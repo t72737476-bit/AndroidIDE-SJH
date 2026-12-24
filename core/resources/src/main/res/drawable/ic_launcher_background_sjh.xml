@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Background adaptive icon: putih penuh, launcher yang memotong bentuknya.
+     Digambar ulang dari brand/icon-fork.png (1254x1254), diukur per piksel.
+     Warna median terukur: putih #FEFEFE, hitam #000000, merah #FD0303, biru #0042FD, oranye #FE9C02. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        
+    android:name="background_white"    android:pathData="M0.01,0.00 L107.99,0.00 A0.01,0.01 0 0 1 108.00,0.01 L108.00,107.99 A0.01,0.01 0 0 1 107.99,108.00 L0.01,108.00 A0.01,0.01 0 0 1 0.00,107.99 L0.00,0.01 A0.01,0.01 0 0 1 0.01,0.00 Z"    android:fillColor="#FEFEFE" />
+</vector>

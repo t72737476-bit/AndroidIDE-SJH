@@ -5,11 +5,11 @@
   <string name="copy" tools:override="true">Copy</string>
   <string name="terminal_more">More…</string>
   <string name="text_to_search">Text to search</string>
-  <string name="app_name" translatable="false">AndroidIDE</string>
+  <string name="app_name" translatable="false">AndroidIDE-SJH</string>
   <string name="about_option_email">Email</string>
   <string name="about_option_website">Website</string>
-  <string name="about_footer_alternate" translatable="false">AndroidIDE v\u2022 %s</string>
-  <string name="about_footer">AndroidIDE %1$s for %2$s</string>
+  <string name="about_footer_alternate" translatable="false">AndroidIDE-SJH v\u2022 %s</string>
+  <string name="about_footer">AndroidIDE-SJH %1$s for %2$s</string>
   <string name="about_subtitle">Simply, an IDE for Android</string>
   <string name="msg_get_package_failed">Failed to extract package name!</string>
   <string name="msg_need_help">If you\'re facing issues while using AndroidIDE or with building Android Apps, you can join the Telegram Group ask for help there.\n\nYou can also send suggesstions on our email.</string>
@@ -152,7 +152,7 @@
 
   <!-- Preferences -->
   <string name="title_change_text_size">Editor font size</string>
-  <string name="idepref_about_title">About AndroidIDE</string>
+  <string name="idepref_about_title">About AndroidIDE-SJH</string>
   <string name="idepref_build_clearCache_title">Clear Gradle caches</string>
   <string name="idepref_build_clearCache_summary">Clear Gradle caches directory. This will delete all dependencies downloaded by Gradle. Required files will be downloaded again in next build.</string>
   <string name="idepref_build_customgradlecommands_title">Additional Gradle commands</string>

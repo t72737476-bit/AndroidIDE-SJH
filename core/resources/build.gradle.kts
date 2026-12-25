@@ -34,3 +34,31 @@ dependencies {
   implementation(libs.androidx.splashscreen)
   implementation(libs.google.material)
 }
+// AndroidIDE-SJH: the launcher icon and home logo are the owner's own artwork,
+// stored as base64 text (brand/*.png.b64) and decoded into generated resources
+// at build time so the exact image is used instead of a redrawn vector.
+val sjhIconResDir = layout.buildDirectory.dir("generated/sjhIconRes")
+val decodeSjhIcon by tasks.registering {
+  val iconB64 = layout.projectDirectory.file("brand/sjh_icon.png.b64")
+  val logoB64 = layout.projectDirectory.file("brand/sjh_logo.png.b64")
+  inputs.files(iconB64, logoB64)
+  outputs.dir(sjhIconResDir)
+  doLast {
+    val resDir = sjhIconResDir.get().asFile
+    val mipmapDir = resDir.resolve("mipmap-xxxhdpi").apply { mkdirs() }
+    val drawableDir = resDir.resolve("drawable-nodpi").apply { mkdirs() }
+    val decoder = java.util.Base64.getMimeDecoder()
+    mipmapDir.resolve("sjh_icon.png")
+      .writeBytes(decoder.decode(iconB64.asFile.readText()))
+    drawableDir.resolve("sjh_logo.png")
+      .writeBytes(decoder.decode(logoB64.asFile.readText()))
+  }
+}
+android {
+  sourceSets {
+    getByName("main") {
+      res.srcDir(sjhIconResDir)
+    }
+  }
+}
+tasks.named("preBuild") { dependsOn(decodeSjhIcon) }

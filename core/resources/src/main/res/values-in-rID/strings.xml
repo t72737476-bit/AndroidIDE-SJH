@@ -60,7 +60,7 @@
   <string name="title_close_project">Tutup proyek ini</string>
   <string name="msg_opened_project_does_not_exist">Proyek yang terakhir dibuka tidak ada!</string>
   <string name="msg_create_new_project">Buat proyek baru</string>
-  <string name="msg_open_existing_project">Buka proyek</string>
+  <string name="msg_open_existing_project">Riwayat proyek</string>
   <string name="title_confirm_project_close">Tutup proyek</string>
   <!-- Templates -->
   <string name="msg_confirm_project_close">Anda yakin ingin menutup proyek ini? Semua Gradle daemon yang berjalan akan diberhentikan setelah proyek ini ditutup.</string>
@@ -482,4 +482,10 @@
   <string name="summary_open_source_licenses">Lihat lisensi sumber terbuka.</string>
   <string name="idepref_jdkVersion_title">Versi JDK</string>
   <string name="idepref_jdkVersion_summary">Saat ini dipilih: %1$s (perlu dimulai ulang jika diubah)</string>
+  <string name="title_recent_projects">Riwayat proyek</string>
+  <string name="msg_no_recent_projects">Belum ada riwayat proyek.\nBuat proyek baru atau pilih folder dengan tombol di bawah.</string>
+  <string name="msg_pick_project_folder">Pilih folder proyek</string>
+  <string name="title_remove_recent_project">Hapus dari riwayat?</string>
+  <string name="msg_remove_recent_project">Hapus "%1$s" dari riwayat proyek? File proyek tidak akan dihapus.</string>
+  <string name="btn_remove">Hapus</string>
 </resources>

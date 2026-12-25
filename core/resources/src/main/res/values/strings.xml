@@ -69,7 +69,7 @@
   <string name="title_close_project">Close this project</string>
   <string name="msg_opened_project_does_not_exist">Last opened project doesn\'t exist!</string>
   <string name="msg_create_new_project">Create new project</string>
-  <string name="msg_open_existing_project">Open existing project</string>
+  <string name="msg_open_existing_project">Recent projects</string>
   <string name="title_confirm_project_close">Close project</string>
 
   <!-- Templates -->
@@ -559,4 +559,10 @@
   <string name="summary_open_source_licenses">View open source licenses.</string>
   <string name="idepref_jdkVersion_title">JDK version</string>
   <string name="idepref_jdkVersion_summary">Currently selected: %1$s (requires restart if changed)</string>
+  <string name="title_recent_projects">Recent projects</string>
+  <string name="msg_no_recent_projects">No recent projects yet.\nCreate a project or pick a folder with the button below.</string>
+  <string name="msg_pick_project_folder">Pick project folder</string>
+  <string name="title_remove_recent_project">Remove from history?</string>
+  <string name="msg_remove_recent_project">Remove "%1$s" from recent projects? The project files will not be deleted.</string>
+  <string name="btn_remove">Remove</string>
 </resources>

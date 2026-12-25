@@ -50,6 +50,12 @@
       android:layout_height="match_parent" />
 
     <androidx.fragment.app.FragmentContainerView
+      android:id="@+id/recent_projects"
+      android:name="com.itsaky.androidide.fragments.RecentProjectsFragment"
+      android:layout_width="match_parent"
+      android:layout_height="match_parent" />
+
+    <androidx.fragment.app.FragmentContainerView
       android:id="@+id/template_details"
       android:name="com.itsaky.androidide.fragments.TemplateDetailsFragment"
       android:layout_width="match_parent"

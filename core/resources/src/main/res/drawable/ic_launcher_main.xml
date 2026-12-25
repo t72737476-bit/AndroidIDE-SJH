@@ -1,40 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Logo utuh AndroidIDE-SJH untuk home/splash/about: rounded square putih di atas latar transparan.
-     Digambar ulang dari brand/icon-fork.png (1254x1254), diukur per piksel.
-     Warna median terukur: putih #FEFEFE, hitam #000000, merah #FD0303, biru #0042FD, oranye #FE9C02. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <path
-        
-    android:name="outer_white"    android:pathData="M26.49,5.00 L81.43,5.00 A20.20,20.20 0 0 1 101.63,25.20 L101.63,81.43 A20.20,20.20 0 0 1 81.43,101.63 L26.49,101.63 A20.20,20.20 0 0 1 6.29,81.43 L6.29,25.20 A20.20,20.20 0 0 1 26.49,5.00 Z"    android:fillColor="#FEFEFE" />
-    <path
-        
-    android:name="layer_red"    android:pathData="M23.08,26.53 L24.25,26.53 A7.75,7.75 0 0 1 32.00,34.28 L32.00,59.25 A7.75,7.75 0 0 1 24.25,67.00 L23.08,67.00 A7.75,7.75 0 0 1 15.33,59.25 L15.33,34.28 A7.75,7.75 0 0 1 23.08,26.53 Z"    android:fillColor="#FD0303" />
-    <path
-        
-    android:name="layer_blue"    android:pathData="M83.75,26.53 L84.83,26.53 A7.75,7.75 0 0 1 92.58,34.28 L92.58,59.25 A7.75,7.75 0 0 1 84.83,67.00 L83.75,67.00 A7.75,7.75 0 0 1 76.00,59.25 L76.00,34.28 A7.75,7.75 0 0 1 83.75,26.53 Z"    android:fillColor="#0042FD" />
-    <path
-        
-    android:name="layer_orange"    android:pathData="M40.13,72.00 L68.04,72.00 A7.75,7.75 0 0 1 75.79,79.75 L75.79,80.18 A7.75,7.75 0 0 1 68.04,87.93 L40.13,87.93 A7.75,7.75 0 0 1 32.38,80.18 L32.38,79.75 A7.75,7.75 0 0 1 40.13,72.00 Z"    android:fillColor="#FE9C02" />
-    <path
-        
-    android:name="center_black"    android:pathData="M35.40,19.38 L72.65,19.38 A12.06,12.06 0 0 1 84.71,31.44 L84.71,67.87 A12.06,12.06 0 0 1 72.65,79.93 L35.40,79.93 A12.06,12.06 0 0 1 23.34,67.87 L23.34,31.44 A12.06,12.06 0 0 1 35.40,19.38 Z"    android:fillColor="#000000" />
-    <path
-        
-    android:name="antenna_left"    android:pathData="M39.26,38.28 L44.10,46.10"    android:strokeColor="#FEFEFE"    android:strokeWidth="3.25"    android:strokeLineCap="round" />
-    <path
-        
-    android:name="antenna_right"    android:pathData="M68.74,38.28 L63.90,46.10"    android:strokeColor="#FEFEFE"    android:strokeWidth="3.25"    android:strokeLineCap="round" />
-    <path
-        
-    android:name="android_head"    android:pathData="M30.40,61.80 A23.64,20.76 0 0 1 77.50,61.80 Q77.60,63.00 76.40,63.00 L31.50,63.00 Q30.40,63.00 30.40,61.80 Z"    android:fillColor="#FEFEFE" />
-    <path
-        
-    android:name="eye_left"    android:pathData="M41.90,53.83 A2.28,2.28 0 1 0 46.46,53.83 A2.28,2.28 0 1 0 41.90,53.83 Z"    android:fillColor="#000000" />
-    <path
-        
-    android:name="eye_right"    android:pathData="M61.45,53.83 A2.28,2.28 0 1 0 66.01,53.83 A2.28,2.28 0 1 0 61.45,53.83 Z"    android:fillColor="#000000" />
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M40,52 C33,44 22,46 21,54 C20,61 27,65 34,63" android:strokeColor="#FFFFFF" android:strokeWidth="7" android:strokeLineCap="round" android:fillColor="#00000000"/>
+    <path android:pathData="M68,52 C75,44 86,46 87,54 C88,61 81,65 74,63" android:strokeColor="#FFFFFF" android:strokeWidth="7" android:strokeLineCap="round" android:fillColor="#00000000"/>
+    <path android:pathData="M78,47 C72,39 58,37 49,43 C41,48 43,56 52,59 C63,62 75,65 74,74 C73,84 60,88 49,85 C41,82 37,76 39,69" android:strokeColor="#FFFFFF" android:strokeWidth="8.5" android:strokeLineCap="round" android:fillColor="#00000000"/>
+    <path android:pathData="M46,34 L24,86 L27,96 L36,84 L55,40 Z M45,44 L32,80 L34,84 L50,46 Z" android:fillColor="#FFFFFF" android:fillType="evenOdd" android:strokeColor="#1E6BFF" android:strokeWidth="1.1"/>
+    <path android:pathData="M62,34 L84,86 L81,96 L72,84 L53,40 Z M63,44 L76,80 L74,84 L58,46 Z" android:fillColor="#FFFFFF" android:fillType="evenOdd" android:strokeColor="#1E6BFF" android:strokeWidth="1.1"/>
+    <path android:pathData="M54,18 a13,13 0 1,0 0.01,0 Z M54,24.5 a6.5,6.5 0 1,1 -0.01,0 Z M49,20 L49,11 a5,5 0 0,1 10,0 L59,20 L55.5,20 L55.5,11.5 a1.5,1.5 0 0,0 -3,0 L52.5,20 Z" android:fillColor="#FFFFFF" android:fillType="evenOdd" android:strokeColor="#1E6BFF" android:strokeWidth="1.1"/>
 </vector>

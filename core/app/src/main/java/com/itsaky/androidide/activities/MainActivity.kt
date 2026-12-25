@@ -38,7 +38,9 @@ import com.itsaky.androidide.templates.ITemplateProvider
 import com.itsaky.androidide.utils.DialogUtils
 import com.itsaky.androidide.utils.flashInfo
 import com.itsaky.androidide.viewmodel.MainViewModel
+import com.itsaky.androidide.utils.RecentProjects
 import com.itsaky.androidide.viewmodel.MainViewModel.Companion.SCREEN_MAIN
+import com.itsaky.androidide.viewmodel.MainViewModel.Companion.SCREEN_RECENT_PROJECTS
 import com.itsaky.androidide.viewmodel.MainViewModel.Companion.SCREEN_TEMPLATE_DETAILS
 import com.itsaky.androidide.viewmodel.MainViewModel.Companion.SCREEN_TEMPLATE_LIST
 import java.io.File
@@ -60,6 +62,7 @@ class MainActivity : EdgeToEdgeIDEActivity() {
         val newScreen = when (currentScreen.value) {
           SCREEN_TEMPLATE_DETAILS -> SCREEN_TEMPLATE_LIST
           SCREEN_TEMPLATE_LIST -> SCREEN_MAIN
+          SCREEN_RECENT_PROJECTS -> SCREEN_MAIN
           else -> SCREEN_MAIN
         }
 
@@ -138,10 +141,11 @@ class MainActivity : EdgeToEdgeIDEActivity() {
       SCREEN_MAIN -> binding.main
       SCREEN_TEMPLATE_LIST -> binding.templateList
       SCREEN_TEMPLATE_DETAILS -> binding.templateDetails
+      SCREEN_RECENT_PROJECTS -> binding.recentProjects
       else -> throw IllegalArgumentException("Invalid screen id: '$screen'")
     }
 
-    for (fragment in arrayOf(binding.main, binding.templateList, binding.templateDetails)) {
+    for (fragment in arrayOf(binding.main, binding.templateList, binding.templateDetails, binding.recentProjects)) {
       fragment.isVisible = fragment == currentFragment
     }
   }
@@ -196,6 +200,7 @@ class MainActivity : EdgeToEdgeIDEActivity() {
   }
 
   internal fun openProject(root: File) {
+    RecentProjects.record(this, root)
     IProjectManager.getInstance().openProject(root)
     startActivity(Intent(this, EditorActivityKt::class.java))
   }

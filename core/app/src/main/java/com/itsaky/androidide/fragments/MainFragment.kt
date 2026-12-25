@@ -23,6 +23,7 @@ import com.itsaky.androidide.resources.R.string
 import com.itsaky.androidide.tasks.runOnUiThread
 import com.itsaky.androidide.utils.DialogUtils
 import com.itsaky.androidide.utils.Environment
+import com.itsaky.androidide.utils.RecentProjects
 import com.itsaky.androidide.utils.flashError
 import com.itsaky.androidide.utils.flashSuccess
 import com.itsaky.androidide.viewmodel.MainViewModel
@@ -61,7 +62,7 @@ class MainFragment : BaseFragment() {
       val onClick = { action: MainScreenAction, _: View ->
         when (action.id) {
           MainScreenAction.ACTION_CREATE_PROJECT -> showCreateProject()
-          MainScreenAction.ACTION_OPEN_PROJECT -> pickDirectory()
+          MainScreenAction.ACTION_OPEN_PROJECT -> showRecentProjects()
           MainScreenAction.ACTION_CLONE_REPO -> cloneGitRepo()
           MainScreenAction.ACTION_OPEN_TERMINAL -> startActivity(
             Intent(requireActivity(), TerminalActivity::class.java))
@@ -95,8 +96,8 @@ class MainFragment : BaseFragment() {
     binding = null
   }
 
-  private fun pickDirectory() {
-    pickDirectory(this::openProject)
+  private fun showRecentProjects() {
+    viewModel.setScreen(MainViewModel.SCREEN_RECENT_PROJECTS)
   }
 
   private fun showCreateProject() {
@@ -179,7 +180,10 @@ class MainFragment : BaseFragment() {
         withContext(Dispatchers.Main) {
           getDialog?.invoke()?.also { dialog ->
             if (dialog.isShowing) dialog.dismiss()
-            if (success) flashSuccess(string.git_clone_success)
+            if (success) {
+              RecentProjects.record(requireContext(), targetDir)
+              flashSuccess(string.git_clone_success)
+            }
           }
         }
       }

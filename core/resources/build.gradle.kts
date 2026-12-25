@@ -17,6 +17,7 @@
 
 
 import com.itsaky.androidide.build.config.BuildConfig
+import java.util.Base64
 
 plugins {
   id("com.android.library")
@@ -47,7 +48,7 @@ val decodeSjhIcon by tasks.registering {
     val resDir = sjhIconResDir.get().asFile
     val mipmapDir = resDir.resolve("mipmap-xxxhdpi").apply { mkdirs() }
     val drawableDir = resDir.resolve("drawable-nodpi").apply { mkdirs() }
-    val decoder = java.util.Base64.getMimeDecoder()
+    val decoder = Base64.getMimeDecoder()
     mipmapDir.resolve("sjh_icon.png")
       .writeBytes(decoder.decode(iconB64.asFile.readText()))
     drawableDir.resolve("sjh_logo.png")

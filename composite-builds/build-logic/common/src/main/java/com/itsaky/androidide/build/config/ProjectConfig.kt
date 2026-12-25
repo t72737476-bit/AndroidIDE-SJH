@@ -130,11 +130,10 @@ val Project.publishingVersion: String
  */
 val Project.downloadVersion: String
   get() {
-    return if (CI.isCiBuild || isFDroidBuild) {
-      publishingVersion
-    } else {
-      // sometimes, when working locally, Gradle fails to download the latest snapshot version
-      // this may cause issues while initializing the project in AndroidIDE
-      VersionUtils.getLatestSnapshotVersion("gradle-plugin")
-    }
+    // AndroidIDE-SJH fork: our CI builds are not published to Maven Central,
+    // so the init script must not request this build's own version
+    // (e.g. 1.0.0-internal-<hash>-SNAPSHOT) - it does not exist in any
+    // repository and every project build fails to resolve the plugin.
+    // Pin to the last upstream release that is actually published.
+    return "2.7.1-beta"
   }

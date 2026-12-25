@@ -38,8 +38,12 @@ internal val Project.isTestEnv: Boolean
     _PROPERTY_IS_TEST_ENV).toString().toBoolean()
 
 internal fun depVersion(testEnv: Boolean): String {
-  return if (testEnv && !System.getenv("CI").toBoolean()) {
-    BuildInfo.VERSION_NAME_SIMPLE
+  // AndroidIDE-SJH: in tests the artifacts are published to a local Maven
+  // repository with the publishing version, while VERSION_NAME_DOWNLOAD is
+  // pinned to the last upstream release for real device builds (our CI
+  // builds are not published to Maven Central).
+  return if (testEnv) {
+    BuildInfo.VERSION_NAME_PUBLISHING
   } else {
     BuildInfo.VERSION_NAME_DOWNLOAD
   }

@@ -106,6 +106,19 @@ fun Project.configureMavenPublish() {
     // forks without them get HTTP 405 from Sonatype on every publish.
     if (!project.findProperty("mavenCentralUsername")?.toString().isNullOrBlank()) {
       publishToMavenCentral(host = S01)
+    } else {
+      // The CI workflow calls publishAllPublicationsToMavenCentralRepository
+      // unconditionally; without credentials that task would not exist and
+      // the job fails with "Task not found". Register a no-op instead.
+      project.tasks.register("publishAllPublicationsToMavenCentralRepository") {
+        group = "publishing"
+        description = "Skipped: no Maven Central credentials configured."
+        doLast {
+          project.logger.lifecycle(
+            "Skipping Maven Central publish for ${project.path}: no credentials configured."
+          )
+        }
+      }
     }
     // Only sign publications when a signing key is actually configured;
     // otherwise sign* tasks fail with "No signatory available" in CI forks

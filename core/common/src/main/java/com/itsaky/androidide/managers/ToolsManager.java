@@ -211,9 +211,11 @@ public class ToolsManager {
     final var contents = readInitScript();
 
     FilesKt.writeText(initScriptBak, contents, StandardCharsets.UTF_8);
-    if (!initScript.exists()) {
-      FilesKt.writeText(initScript, contents, StandardCharsets.UTF_8);
-    }
+    // AndroidIDE-SJH: always refresh the init script from the bundled asset
+    // so an app update also updates the gradle-plugin version it requests.
+    // Previously an existing init.gradle was kept forever, which pinned
+    // installs to whatever version the first install wrote.
+    FilesKt.writeText(initScript, contents, StandardCharsets.UTF_8);
   }
 
   @NonNull
